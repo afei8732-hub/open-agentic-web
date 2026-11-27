@@ -1,0 +1,78 @@
+{
+  "brand": "Benchlight Repair Café",
+  "networks": [
+    {
+      "name": "benchlight_repair_cafe",
+      "front_man": "bench_concierge",
+      "hocon": "./networks/benchlight.network.json",
+      "description": "Triage a broken household item for the Benchlight repair bench: match it to a published guide, decide whether it is safe to open here, plan the minutes, tools and parts, check the shelf, book a slot and print the ticket. Dangerous classes are referred out, never booked.",
+      "tags": ["agentified-website", "repair", "local-first", "civic", "safety"],
+      "sample_queries": [
+        "My kettle K-1200 stays cold. What should I check and how long will it take?",
+        "The toaster won't heat and the lever sticks. Book me in for the next slot, I'm Sam.",
+        "A microwave that sparks when I run it.",
+        "The blender jar leaks. Is the gasket in stock? If not, ask the Parts Co-op for a donor.",
+        "Show my tickets and the open bench slots."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "byok_router": "https://api.openai.com/v1",
+    "model": "gpt-4.1-mini",
+    "mock": false,
+    "note": "Any OpenAI-compatible router works. The built-in guided planner is used until a visitor adds a key."
+  },
+  "allowed_peers": ["self", "http://127.0.0.1:8081"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only the Parts Co-op demo origin (same bundle, or 127.0.0.1:8081 for the two-origin run), after the visitor approves each origin for the session."
+  },
+  "private_context": {
+    "note": "Deny by default across origins. The peer link in the network names the only fields that may pass: appliance_model, part_numbers and region.",
+    "fields": ["visitor_name", "contact", "postcode", "notes", "appliance_model", "part_numbers", "region"]
+  },
+  "actions": {
+    "version": 1,
+    "module": "./bench/actions.js",
+    "agentTools": [
+      "get_site_state",
+      "find_faults",
+      "get_guide",
+      "plan_session",
+      "check_parts",
+      "prepare_part_request",
+      "book_bench",
+      "cancel_booking",
+      "get_ticket"
+    ]
+  },
+  "linking": {
+    "protocol": "agentic-web-link/v1",
+    "exports": [
+      {
+        "network": "benchlight_repair_cafe",
+        "front_man": "bench_concierge",
+        "aliases": ["benchlight_repair_cafe", "bench_concierge", "repair_cafe"],
+        "url": "benchlight_repair_cafe"
+      }
+    ],
+    "imports": [
+      {
+        "network": "partshare",
+        "url": "./peer/partshare",
+        "note": "Relative so the same bundle works from any host; the runtime resolves it and enforces allowed_peers plus consent."
+      }
+    ],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": false,
+    "public_mcp_facade": false
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "brand": "Parts Co-op",
+  "networks": [
+    {
+      "name": "partshare",
+      "front_man": "coop_desk",
+      "hocon": "./networks/partshare.network.json",
+      "description": "Donor-part lookup for repair cafés: match a part number and appliance model against the co-op's public donor list. Receives only allow-listed fields from the caller.",
+      "tags": [
+        "agentified-website",
+        "repair",
+        "donor-parts",
+        "peer"
+      ],
+      "sample_queries": [
+        "Do you have TOA-SWITCH-2 for a Morningfield T4?",
+        "Look up VAC-HOSE-32."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "byok_router": "https://api.openai.com/v1",
+    "model": "gpt-4.1-mini",
+    "mock": false,
+    "note": "Informational only when this network runs as a peer: the caller's router and model stay in force."
+  },
+  "allowed_peers": [
+    "self"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The co-op publishes data only. It does not compose further agent sites."
+  },
+  "actions": {
+    "version": 1,
+    "agentTools": []
+  },
+  "linking": {
+    "protocol": "agentic-web-link/v1",
+    "exports": [
+      {
+        "network": "partshare",
+        "front_man": "donor_scout",
+        "aliases": [
+          "partshare",
+          "donor_scout",
+          "parts_coop"
+        ],
+        "url": "partshare"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": false,
+    "public_mcp_facade": false
+  }
+}

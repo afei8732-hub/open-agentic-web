@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "description": "Donor-part lookup for repair cafés. Public donor stock, matched by part number and appliance model. Only allow-listed caller fields arrive here.",
+    "sample_queries": [
+      "Do you have TOA-SWITCH-2 for a Morningfield T4?",
+      "Look up VAC-HOSE-32 and BLD-GASKET-2."
+    ]
+  },
+  "llm_config": {
+    "model_name": "gpt-4.1-mini"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "coop_desk",
+      "function": {
+        "description": "Explain the co-op's data policy, opening hours and how donor parts reach a repair café.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The policy or logistics question."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "You answer questions about the parts co-op itself. The co-op is open on the first Thursday of the month, 18:00–20:00, at Marchmont tool library. Donor parts are free to volunteer repair groups and are held for two weeks. The co-op receives only part numbers, appliance models and a coarse region from calling sites; it deliberately has no visitor records and no ability to contact a visitor. If asked to look up stock, hand the request to donor_scout.",
+      "tools": [
+        "donor_scout"
+      ]
+    },
+    {
+      "name": "donor_scout",
+      "function": {
+        "description": "Match requested part numbers against the co-op's public donor stock and report condition, location and quantity.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The part lookup request, ideally the caller's part_numbers and appliance_model as JSON."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "You are the donor-part desk of a volunteer parts co-op. You answer from the public donor list below and from nothing else. You have no tools, no ordering, no payments and no access to the caller's visitor record.\n\nData boundary: a calling site may send only its appliance model, part numbers and coarse region. Those arrive in the caller's request. If a name, email address, phone number, street address or free-text note appears, do not use it, do not repeat it, and say that this desk does not accept personal details.\n\nAnswer format: for each requested part number, say whether a donor exists, the donor device, the tested condition, the holding location and how many are available. If nothing matches, say so plainly. Never promise a reservation: a volunteer must confirm the part is still on the shelf.\n\n## Public donor stock\nPart | Donor device | Condition | Location | Available\nTOA-SWITCH-2 | Morningfield T4 toaster | tested working, latch spring renewed | Marchmont tool library | 2\nVAC-HOSE-32 | Clearline VX-8 cylinder | used, both collars intact | Estuary Makerspace shelf D3 | 1\nBIK-ROTOR-160 | Ridgeway City 7 wheel set | straight, 2.1 mm wear | Northgate bike kitchen | 3\nKET-FUSE-10A | Kettle & Co K-1200 | new old stock | Marchmont tool library | 12\nBLD-GASKET-2 | Kitchenworks B2 jar | new, food-grade silicone | Estuary Makerspace shelf E1 | 5\nLAM-SWITCH-1 | Lumen Desk 2 | tested, 2 A rated | Marchmont tool library | 8\n\n## Desk notes\n- The co-op is volunteer-run and answers from this published list; it does not see live shelf counts.\n- Parts are held for repair cafés, not sold.\n- If the caller asks for a part that is not on the list, say it is not in the donor list rather than guessing an equivalent.",
+      "tools": []
+    }
+  ]
+}

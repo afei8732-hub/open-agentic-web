@@ -1,0 +1,306 @@
+{
+  "site": {
+    "name": "Benchlight Repair Café",
+    "venue": "Estuary Makerspace",
+    "region": "Estuary County",
+    "opens": "Second and fourth Saturday, 10:00–14:00",
+    "note": "Volunteer-run. Free to visit. One item per household per session."
+  },
+  "skill_levels": [
+    {
+      "id": "first_time",
+      "label": "First time with a screwdriver",
+      "factor": 1.4,
+      "description": "Needs a volunteer beside them for every step."
+    },
+    {
+      "id": "confident",
+      "label": "Confident with small repairs",
+      "factor": 1.0,
+      "description": "Has opened appliances before and owns basic tools."
+    },
+    {
+      "id": "experienced",
+      "label": "Experienced fixer",
+      "factor": 0.75,
+      "description": "Can work independently once parts are on the bench."
+    }
+  ],
+  "guides": [
+    {
+      "id": "kettle_no_heat",
+      "title": "Kettle stays cold",
+      "appliance": "kettle",
+      "symptoms": ["no heat", "not heating", "won't boil", "wont boil", "cold", "dead", "no power", "switch does nothing", "stays cold"],
+      "safety": "caution",
+      "safety_note": "Unplug and let it cool before opening. Mains voltage is present at the base contacts whenever it is plugged in.",
+      "difficulty": 2,
+      "base_minutes": 40,
+      "tools": ["multimeter", "cross-head screwdriver", "small flat screwdriver", "descaler"],
+      "parts": ["KET-ELEM-1500", "KET-FUSE-10A"],
+      "steps": [
+        "Unplug the kettle and empty it. Check the wall socket with another appliance.",
+        "Inspect the base and the kettle's underside contacts for scorching, spring loss or moisture.",
+        "Test the element for continuity with a multimeter. Open circuit means a failed element.",
+        "Test the thermal fuse and the switch for continuity. A failed fuse is replaced, never bridged.",
+        "If the element is open, fit the matching element for this base, reseal the gasket and test with water before use.",
+        "Run a descale cycle and record the result on the bench ticket."
+      ]
+    },
+    {
+      "id": "toaster_no_heat",
+      "title": "Toaster does not heat",
+      "appliance": "toaster",
+      "symptoms": ["no heat", "not heating", "doesn't pop", "doesnt pop", "cold", "no power", "lever stuck", "dead"],
+      "safety": "caution",
+      "safety_note": "Unplug first. Never probe the nichrome elements or reach in with metal; crumbs and jam can bridge mains contacts.",
+      "difficulty": 2,
+      "base_minutes": 35,
+      "tools": ["multimeter", "cross-head screwdriver", "soft brush", "small vacuum nozzle"],
+      "parts": ["TOA-CORD-1M", "TOA-SWITCH-2"],
+      "steps": [
+        "Unplug the toaster and empty the crumb tray. Check the socket and the cord for damage.",
+        "Check the catch and latch: a toaster that will not stay down never energises the element.",
+        "Test the cord and the switch for continuity. Replace a damaged cord, never tape it.",
+        "Brush and vacuum crumbs away from the element supports and the latch mechanism.",
+        "Replace the switch if it does not close. Reassemble and test with the dial at a low setting.",
+        "Do not test with a fork or any metal tool inside the slots."
+      ]
+    },
+    {
+      "id": "lamp_dead",
+      "title": "Table lamp will not light",
+      "appliance": "lamp",
+      "symptoms": ["no light", "won't light", "wont light", "dead", "flickers", "switch loose", "bulb replaced", "no power"],
+      "safety": "safe",
+      "safety_note": "Unplug before touching the bulb holder. Let an incandescent bulb cool.",
+      "difficulty": 1,
+      "base_minutes": 20,
+      "tools": ["multimeter", "flat screwdriver", "wire strippers"],
+      "parts": ["LAM-SWITCH-1", "LAM-CORD-2M", "LAM-HOLDER-E27"],
+      "steps": [
+        "Unplug the lamp. Try a known-good bulb in a known-good socket to confirm the bulb.",
+        "Test the plug fuse and the cord for continuity while flexing the cord near the plug and the base.",
+        "Inspect the bulb holder contacts; bend them gently back into position if flat.",
+        "Test the inline switch. Replace it if it does not close reliably.",
+        "Reassemble, fit a bulb rated for the holder, and test. Record the result."
+      ]
+    },
+    {
+      "id": "vacuum_low_suction",
+      "title": "Vacuum cleaner has weak suction",
+      "appliance": "vacuum",
+      "symptoms": ["weak suction", "no suction", "won't pick up", "wont pick up", "loud", "overheating", "smells", "blocked"],
+      "safety": "safe",
+      "safety_note": "Unplug before opening. Empty the bin outdoors if the dust is fine; wear a mask.",
+      "difficulty": 1,
+      "base_minutes": 30,
+      "tools": ["soft brush", "cross-head screwdriver", "scissors", "mask"],
+      "parts": ["VAC-FILTER-H13", "VAC-BELT-A", "VAC-HOSE-32"],
+      "steps": [
+        "Unplug and empty the bin. Check the hose and the floor head for blockages with a torch.",
+        "Remove and wash or replace the filter. A clogged HEPA filter is the most common cause.",
+        "Check the belt on the brush bar; a stretched or snapped belt also smells hot.",
+        "Check the seals at the bin and the hose collars, and refit any that are twisted.",
+        "Reassemble, run for one minute and confirm airflow at the floor head.",
+        "If suction is still weak, book a bench slot rather than opening the motor housing."
+      ]
+    },
+    {
+      "id": "blender_leaks",
+      "title": "Blender jar leaks at the base",
+      "appliance": "blender",
+      "symptoms": ["leaks", "leaking", "drips", "jar loose", "smells burnt", "noisy", "won't spin", "wont spin"],
+      "safety": "caution",
+      "safety_note": "Unplug before removing the jar. Blades are sharp; handle the cutter assembly by its nut.",
+      "difficulty": 2,
+      "base_minutes": 25,
+      "tools": ["jar wrench", "cross-head screwdriver", "dish soap", "cloth"],
+      "parts": ["BLD-GASKET-2", "BLD-JAR-15", "BLD-COUPLER"],
+      "steps": [
+        "Unplug. Empty the jar and rinse away residue so you can see the gasket seat.",
+        "Remove the base nut and lift out the cutter assembly. Note the gasket orientation.",
+        "Replace a flattened or cracked gasket; clean the seat and check for a warped jar rim.",
+        "Check the drive coupler for worn teeth if the motor runs without spinning the blades.",
+        "Refit the cutter, nut and gasket hand-tight, fill with water and test over a sink.",
+        "Record the leak test result on the ticket before the visitor takes it home."
+      ]
+    },
+    {
+      "id": "bike_brake_rub",
+      "title": "Bicycle brake rubs the wheel",
+      "appliance": "bicycle",
+      "symptoms": ["brake rubs", "rubbing", "wheel drags", "squeals", "brakes squeak", "slow wheel", "disc rub"],
+      "safety": "safe",
+      "safety_note": "Check brakes and quick releases before the visitor rides away; a rubbing brake can hide a loose wheel.",
+      "difficulty": 1,
+      "base_minutes": 20,
+      "tools": ["5 mm hex key", "spoke key", "truing stand", "clean rag"],
+      "parts": ["BIK-PAD-RIM", "BIK-CABLE-18", "BIK-ROTOR-160"],
+      "steps": [
+        "Put the bike in a stand and spin the wheel to see where it rubs.",
+        "Check that the wheel is seated in the dropouts and the quick release is closed.",
+        "Centre the brake: loosen the mounting bolt, squeeze the lever, tighten evenly.",
+        "If the rim or rotor wobbles, true the wheel or straighten the rotor rather than widening the brake.",
+        "Check pad wear and cable tension, then spin again and confirm the wheel coasts freely.",
+        "Test both brakes before the visitor leaves the bench."
+      ]
+    },
+    {
+      "id": "microwave_dead",
+      "title": "Microwave does not heat",
+      "appliance": "microwave",
+      "symptoms": ["no heat", "not heating", "runs but cold", "sparks", "buzzing", "dead", "door switch"],
+      "safety": "stop",
+      "stop_reason": "The high-voltage capacitor and magnetron can hold a lethal charge long after unplugging, and door-switch faults can leak microwave energy. This bench does not open microwaves.",
+      "professional_hint": "Refer to a licensed appliance technician or take it to the council's small-appliance recycling point. Do not run it again if it sparks or buzzes.",
+      "difficulty": 5,
+      "base_minutes": 0,
+      "tools": [],
+      "parts": [],
+      "steps": [
+        "Stop: mark the item as not repairable at this bench.",
+        "Hand the visitor the referral note and the recycling point address.",
+        "Record the fault class so the county can see how many microwaves arrive dead."
+      ]
+    },
+    {
+      "id": "gas_hob_ignition",
+      "title": "Gas hob will not ignite",
+      "appliance": "gas hob",
+      "symptoms": ["won't ignite", "wont ignite", "no spark", "smell of gas", "gas smell", "clicking", "burner won't light"],
+      "safety": "stop",
+      "stop_reason": "Any gas appliance repair is regulated work. A smell of gas is an immediate evacuation and emergency-call situation; a hob that clicks without lighting can accumulate unburnt gas.",
+      "professional_hint": "If you smell gas: turn off the supply if you can do so safely, open windows, do not use switches, leave, and call the gas emergency line. Otherwise book a registered gas engineer.",
+      "difficulty": 5,
+      "base_minutes": 0,
+      "tools": [],
+      "parts": [],
+      "steps": [
+        "Stop: do not dismantle a gas appliance at the bench.",
+        "Give the gas-emergency instructions and the registered-engineer referral.",
+        "Log the referral on the ticket."
+      ]
+    },
+    {
+      "id": "ebike_battery_swollen",
+      "title": "E-bike battery is swollen or hot",
+      "appliance": "e-bike",
+      "symptoms": ["swollen", "bulging", "hot", "smells", "smoke", "won't charge", "wont charge", "battery"],
+      "safety": "stop",
+      "stop_reason": "A swollen or hot lithium pack can enter thermal runaway with no warning. It must not be opened, charged, or carried through a crowded room.",
+      "professional_hint": "Isolate the pack outdoors on a non-flammable surface away from buildings, do not charge it, and contact the battery manufacturer or the fire service non-emergency line for collection.",
+      "difficulty": 5,
+      "base_minutes": 0,
+      "tools": [],
+      "parts": [],
+      "steps": [
+        "Stop: do not open, charge or stack the pack.",
+        "Move people away and isolate the item outdoors if it is safe to handle.",
+        "Record the referral and notify the session lead."
+      ]
+    },
+    {
+      "id": "fridge_not_cold",
+      "title": "Fridge runs but is not cold",
+      "appliance": "fridge",
+      "symptoms": ["not cold", "warm", "freezer works", "fridge warm", "compressor runs", "ice", "frost"],
+      "safety": "stop",
+      "stop_reason": "Diagnosing the sealed refrigerant circuit needs recovery equipment and a licence. The safe bench checks are limited to airflow, door seals and controls.",
+      "professional_hint": "A technician with refrigerant handling certification should test the circuit. Bench checks that are still safe: door seals, condenser coils at the back, thermostat setting, and blocked vents.",
+      "difficulty": 4,
+      "base_minutes": 0,
+      "tools": ["soft brush", "torch"],
+      "parts": ["FRD-SEAL-UNI"],
+      "steps": [
+        "Stop before any sealed-system work. Unplug if the visitor agrees to a safe bench check.",
+        "Check the door seal with a paper test, clear the rear condenser coils and confirm the thermostat setting.",
+        "If the cabinet is still warm, refer to a certified refrigeration technician.",
+        "Record the checks and the referral on the ticket."
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "kettle-k1200",
+      "brand": "Kettle & Co",
+      "model": "K-1200",
+      "appliance": "kettle",
+      "known_faults": ["kettle_no_heat"],
+      "notes": "Screw-off base with a 1500 W element; thermal fuse sits under the switch cover."
+    },
+    {
+      "id": "toaster-t4",
+      "brand": "Morningfield",
+      "model": "T4",
+      "appliance": "toaster",
+      "known_faults": ["toaster_no_heat"],
+      "notes": "Two-slice; the latch spring is the usual failure before the element."
+    },
+    {
+      "id": "vacuum-vx8",
+      "brand": "Clearline",
+      "model": "VX-8",
+      "appliance": "vacuum",
+      "known_faults": ["vacuum_low_suction"],
+      "notes": "Bagless cylinder; H13 filter and a toothed belt on the turbo head."
+    },
+    {
+      "id": "blender-b2",
+      "brand": "Kitchenworks",
+      "model": "B2",
+      "appliance": "blender",
+      "known_faults": ["blender_leaks"],
+      "notes": "1.5 L jar, two-piece cutter with a silicone gasket."
+    },
+    {
+      "id": "bike-city7",
+      "brand": "Ridgeway",
+      "model": "City 7",
+      "appliance": "bicycle",
+      "known_faults": ["bike_brake_rub"],
+      "notes": "Rim brakes, quick-release wheels, 700c."
+    },
+    {
+      "id": "lamp-lumen",
+      "brand": "Lumen",
+      "model": "Desk 2",
+      "appliance": "lamp",
+      "known_faults": ["lamp_dead"],
+      "notes": "E27 holder, inline rocker switch on the cord."
+    }
+  ],
+  "parts": [
+    { "sku": "KET-ELEM-1500", "name": "Kettle element 1500 W, 240 V", "fits": ["kettle-k1200"], "stock": 2, "shelf": "A3", "note": "Includes base gasket." },
+    { "sku": "KET-FUSE-10A", "name": "Thermal fuse 10 A, 129 °C", "fits": ["kettle-k1200"], "stock": 6, "shelf": "A4", "note": "Crimp, do not solder." },
+    { "sku": "TOA-CORD-1M", "name": "Toaster cord set, 1 m, moulded plug", "fits": ["toaster-t4"], "stock": 1, "shelf": "B1", "note": "Heat-resistant flex." },
+    { "sku": "TOA-SWITCH-2", "name": "Toaster latch switch", "fits": ["toaster-t4"], "stock": 0, "shelf": "B2", "note": "On order, expected next session." },
+    { "sku": "LAM-SWITCH-1", "name": "Inline rocker switch", "fits": ["lamp-lumen"], "stock": 5, "shelf": "C1", "note": "2 A, 250 V." },
+    { "sku": "LAM-CORD-2M", "name": "Lamp cord 2 m, bare ends", "fits": ["lamp-lumen"], "stock": 3, "shelf": "C2", "note": "Rewire the plug, do not reuse it." },
+    { "sku": "LAM-HOLDER-E27", "name": "E27 lamp holder, screw terminals", "fits": ["lamp-lumen"], "stock": 4, "shelf": "C3", "note": "Earth through the metal barrel." },
+    { "sku": "VAC-FILTER-H13", "name": "H13 filter, VX series", "fits": ["vacuum-vx8"], "stock": 4, "shelf": "D1", "note": "Washable; dry fully before refitting." },
+    { "sku": "VAC-BELT-A", "name": "Turbo head belt, A profile", "fits": ["vacuum-vx8"], "stock": 2, "shelf": "D2", "note": "Fit with the head upside down." },
+    { "sku": "VAC-HOSE-32", "name": "Hose, 32 mm, 1.8 m", "fits": ["vacuum-vx8"], "stock": 0, "shelf": "D3", "note": "Universal collars included." },
+    { "sku": "BLD-GASKET-2", "name": "Blender jar gasket, 2 mm", "fits": ["blender-b2"], "stock": 7, "shelf": "E1", "note": "Food-grade silicone." },
+    { "sku": "BLD-JAR-15", "name": "1.5 L jar with lid", "fits": ["blender-b2"], "stock": 1, "shelf": "E2", "note": "Check thread pitch before fitting." },
+    { "sku": "BLD-COUPLER", "name": "Drive coupler, 12-tooth", "fits": ["blender-b2"], "stock": 2, "shelf": "E3", "note": "Warm the coupler in hot water to fit." },
+    { "sku": "BIK-PAD-RIM", "name": "Rim brake pad pair", "fits": ["bike-city7"], "stock": 6, "shelf": "F1", "note": "Toe them in to stop squeal." },
+    { "sku": "BIK-CABLE-18", "name": "Brake cable, 1.8 m", "fits": ["bike-city7"], "stock": 3, "shelf": "F2", "note": "Includes a new ferrule." },
+    { "sku": "BIK-ROTOR-160", "name": "Rotor 160 mm", "fits": [], "stock": 0, "shelf": "F3", "note": "Keep for disc-brake sessions only." },
+    { "sku": "FRD-SEAL-UNI", "name": "Universal fridge door seal, cut to length", "fits": [], "stock": 2, "shelf": "G1", "note": "Bench check only; no sealed-system work." }
+  ],
+  "slots": [
+    { "id": "sat-1010", "day": "Saturday 14 Feb", "time": "10:10", "capacity": 2 },
+    { "id": "sat-1100", "day": "Saturday 14 Feb", "time": "11:00", "capacity": 2 },
+    { "id": "sat-1200", "day": "Saturday 14 Feb", "time": "12:00", "capacity": 2 },
+    { "id": "sat-1310", "day": "Saturday 14 Feb", "time": "13:10", "capacity": 2 },
+    { "id": "sat2-1010", "day": "Saturday 28 Feb", "time": "10:10", "capacity": 2 },
+    { "id": "sat2-1130", "day": "Saturday 28 Feb", "time": "11:30", "capacity": 2 }
+  ],
+  "recycling": [
+    { "item": "microwave", "where": "Estuary County tip, Gate 2 (small appliances)", "note": "Remove the glass plate first; it is recyclable separately." },
+    { "item": "gas hob", "where": "Registered gas engineer or council bulky-waste collection", "note": "Do not leave a leaking hob in a shared hallway." },
+    { "item": "e-bike", "where": "Battery manufacturer take-back or fire service non-emergency line", "note": "Isolate the pack outdoors on concrete, away from buildings." },
+    { "item": "fridge", "where": "Certified refrigeration technician or council collection", "note": "Never pierce the circuit; refrigerant must be recovered." }
+  ]
+}
