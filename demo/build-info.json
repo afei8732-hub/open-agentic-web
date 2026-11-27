@@ -1,0 +1,58 @@
+{
+  "voice": "en-US-AvaNeural",
+  "rate": "+0%",
+  "segments": [
+    {
+      "label": "Home page",
+      "shot_start": 0.0,
+      "voice_start": 0.45,
+      "voice_end": 8.226
+    },
+    {
+      "label": "Triage",
+      "shot_start": 8.526,
+      "voice_start": 8.976,
+      "voice_end": 19.296
+    },
+    {
+      "label": "Schedule and ticket",
+      "shot_start": 19.596,
+      "voice_start": 20.046,
+      "voice_end": 28.95
+    },
+    {
+      "label": "Stop-class referral",
+      "shot_start": 29.25,
+      "voice_start": 29.7,
+      "voice_end": 40.308
+    },
+    {
+      "label": "Assistant, keyless",
+      "shot_start": 40.608,
+      "voice_start": 41.058,
+      "voice_end": 51.594
+    },
+    {
+      "label": "Peer consent and the Parts Co-op",
+      "shot_start": 51.894,
+      "voice_start": 52.344,
+      "voice_end": 63.888
+    },
+    {
+      "label": "Settings and open-spec checks",
+      "shot_start": 64.188,
+      "voice_start": 64.638,
+      "voice_end": 73.902
+    },
+    {
+      "label": "Close",
+      "shot_start": 74.202,
+      "voice_start": 74.652,
+      "voice_end": 79.356
+    }
+  ],
+  "duration": 79.667,
+  "video": "demo/demo.mp4",
+  "narration": "demo/narration.mp3",
+  "subtitles": "demo/subtitles.srt"
+}
