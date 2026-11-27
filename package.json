@@ -1,0 +1,20 @@
+{
+  "name": "benchlight-repair-cafe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An open agentic website: a repair café that triages, plans, books and asks a partner parts co-op from a portable agent network running in the browser.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/static-server.mjs --root . --port 8765",
+    "peer": "node tools/static-server.mjs --root . --port 8766",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tools/build-network.mjs",
+    "check": "node tools/build-network.mjs --check && node --test tests/*.test.mjs",
+    "screenshots": "node tools/capture.mjs",
+    "demo": "node tools/demo.mjs"
+  }
+}

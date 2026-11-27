@@ -23,11 +23,11 @@
     "mock": false,
     "note": "Any OpenAI-compatible router works. The built-in guided planner is used until a visitor adds a key."
   },
-  "allowed_peers": ["self", "http://127.0.0.1:8081"],
+  "allowed_peers": ["self"],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Only the Parts Co-op demo origin (same bundle, or 127.0.0.1:8081 for the two-origin run), after the visitor approves each origin for the session."
+    "note": "The bundled Parts Co-op is same-origin. Add the origin of any separately hosted partner here; the visitor still approves each origin for the session."
   },
   "private_context": {
     "note": "Deny by default across origins. The peer link in the network names the only fields that may pass: appliance_model, part_numbers and region.",
