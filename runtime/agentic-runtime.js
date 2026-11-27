@@ -1067,6 +1067,15 @@ export class AgenticRuntime {
         { cause: redact(error?.message || String(error)) },
       );
     }
+    const finalUrl = response.url || manifestUrl;
+    if (originOf(finalUrl) !== parsed.origin) {
+      // A redirect to another origin is a new destination and would bypass the
+      // consent the visitor gave for this origin. Fail closed instead.
+      throw new RuntimeError(
+        "peer_redirect",
+        `${originOf(manifestUrl)} redirected the peer manifest to ${originOf(finalUrl)}. The runtime will not follow a cross-origin redirect; add and approve that origin explicitly.`,
+      );
+    }
     if (!response.ok) {
       throw new RuntimeError("peer_unreachable", `${originOf(manifestUrl)} answered ${response.status} for agent-manifest.json.`);
     }

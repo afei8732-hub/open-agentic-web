@@ -592,7 +592,13 @@ function hydrateSettings() {
   $("set-region").value = profile.region;
   $("set-router").value = profile.router;
   $("set-model").value = profile.model;
-  $("keep-key").checked = Boolean(apiKey && sessionStorage.getItem(KEY_KEY));
+  let kept = false;
+  try {
+    kept = Boolean(apiKey && sessionStorage.getItem(KEY_KEY));
+  } catch {
+    kept = false;
+  }
+  $("keep-key").checked = kept;
   $("set-key").placeholder = apiKey ? "a key is loaded (hidden)" : "sk-… (optional)";
 }
 

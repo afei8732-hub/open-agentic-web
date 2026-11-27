@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Static site: no third-party scripts. BYOK routers must be HTTPS (or loopback). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'none'; form-action 'self'" />
 <title>Benchlight Repair Café — triage, plan, book</title>
 <meta name="description" content="A volunteer repair café that triages a broken household item, decides whether it is safe to open at the bench, plans parts and minutes, books a slot and asks a partner parts co-op — as a portable agent network that runs in your browser." />
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
