@@ -528,9 +528,13 @@ runtime.setEventHandler((event) => {
     }
   } else if (event.type === "tool_result") {
     const label = event.tool.startsWith("website_") ? event.tool.slice(8) : event.tool;
-    addChip(label, event.status);
+    const origin = event.result?.origin;
+    const host = origin ? (() => { try { return new URL(origin).host; } catch { return origin; } })() : "";
+    addChip(host ? `${label} @ ${host}` : label, event.status);
+  } else if (event.type === "peer_loaded") {
+    addChip(`peer ${event.network} · sent ${(event.shared_fields || []).join(", ") || "no fields"}`, "succeeded");
   } else if (event.type === "peer_sanitised") {
-    addChip(`peer withheld ${event.removed.join(", ")}`, "succeeded");
+    addChip(`withheld ${event.removed.join(", ")}`, "succeeded");
   } else if (event.type === "error") {
     addMessage("error", `${event.code}: ${event.message}`);
   }

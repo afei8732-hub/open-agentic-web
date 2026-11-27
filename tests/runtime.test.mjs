@@ -60,6 +60,18 @@ test("the shipped manifest and network validate and describe the graph", async (
   assert.ok(events.some((e) => e.type === "network_loaded"));
 });
 
+test("a requested network name must match the manifest exactly", async () => {
+  const runtime = new AgenticRuntime({
+    manifestUrl: `${site.origin}/agent-manifest.json`,
+    networkName: "not_published_here",
+  });
+  const loaded = await runtime.load();
+  assert.equal(loaded.ok, false);
+  assert.equal(loaded.error.code, "unknown_network");
+  assert.match(loaded.error.message, /not_published_here/);
+  assert.match(loaded.errors.join("; "), /not_published_here/);
+});
+
 test("a keyless run streams an answer grounded in tool results", async () => {
   const { runtime, events } = makeRuntime();
   await runtime.load();

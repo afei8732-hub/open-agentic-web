@@ -57,7 +57,7 @@ Requires Node 22 or newer. No dependencies, no build step, no network services.
 
 ```bash
 npm start            # serves the site on http://127.0.0.1:8765 (loopback only)
-npm test             # 39 node:test cases
+npm test             # 40 node:test cases
 npm run check        # published network is current + tests
 ```
 
@@ -147,7 +147,7 @@ Five agents, one front desk and one peer link:
 
 ## Tests
 
-`npm test` runs 39 cases with the Node test runner:
+`npm test` runs 40 cases with the Node test runner:
 
 - parsers: strict schema validation, HOCON subset, published JSON equals the
   resolved authored source;

@@ -461,9 +461,12 @@ export class AgenticRuntime {
       this.warnings.push(...manifestCheck.warnings);
       if (manifestCheck.errors.length) throw new RuntimeError("invalid_manifest", "The published manifest is not conforming.", { errors: manifestCheck.errors });
 
+      // Exact match only. A named network is never silently swapped for another
+      // published network; an empty name may select the sole entry as a
+      // convenience for single-network sites.
       const entry =
         manifest.networks.find((n) => n.name === this.networkName) ||
-        (manifest.networks.length === 1 ? manifest.networks[0] : null);
+        (!this.networkName && manifest.networks.length === 1 ? manifest.networks[0] : null);
       if (!entry) {
         throw new RuntimeError("unknown_network", `Manifest has no network "${this.networkName}".`, {
           networks: manifest.networks.map((n) => n.name),
@@ -477,13 +480,26 @@ export class AgenticRuntime {
       const network = await networkResponse.json();
       this.manifest = manifest;
       this.manifestEntry = entry;
-      return this._acceptNetwork(network, entry.front_man, { networkUrl });
+      const accepted = this._acceptNetwork(network, entry.front_man, { networkUrl });
+      if (!accepted.ok) {
+        accepted.error = {
+          code: "invalid_network",
+          message: "The published network failed validation.",
+          detail: { errors: accepted.errors },
+        };
+      }
+      return accepted;
     } catch (error) {
       const runtimeError =
         error instanceof RuntimeError ? error : new RuntimeError("load_failed", redact(error?.message || String(error)));
       this.errors.push(runtimeError.message);
       this.emit({ type: "error", code: runtimeError.code, message: runtimeError.message, detail: runtimeError.detail });
-      return { ok: false, errors: this.errors, warnings: this.warnings };
+      return {
+        ok: false,
+        errors: this.errors,
+        warnings: this.warnings,
+        error: { code: runtimeError.code, message: runtimeError.message, detail: runtimeError.detail },
+      };
     }
   }
 
