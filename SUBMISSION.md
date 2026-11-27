@@ -90,7 +90,7 @@ action list and peer policy in the browser before any model call.
   donor list, reachable through a declared peer link and per-origin consent.
 - **Vanilla HTML/CSS/ES modules**, deployable to GitHub Pages, with keyboard
   labels, reduced-motion support and print styles.
-- **40 Node tests** plus a headless-Chromium capture script that drives the real
+- **42 Node tests** plus a headless-Chromium capture script that drives the real
   page for the screenshots and the silent demo video.
 
 ## Challenges

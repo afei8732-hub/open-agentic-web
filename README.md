@@ -57,7 +57,7 @@ Requires Node 22 or newer. No dependencies, no build step, no network services.
 
 ```bash
 npm start            # serves the site on http://127.0.0.1:8765 (loopback only)
-npm test             # 40 node:test cases
+npm test             # 42 node:test cases
 npm run check        # published network is current + tests
 ```
 
@@ -147,7 +147,7 @@ Five agents, one front desk and one peer link:
 
 ## Tests
 
-`npm test` runs 40 cases with the Node test runner:
+`npm test` runs 42 cases with the Node test runner:
 
 - parsers: strict schema validation, HOCON subset, published JSON equals the
   resolved authored source;
@@ -157,8 +157,10 @@ Five agents, one front desk and one peer link:
   executable definitions rejected, grounded keyless answers, write confirmation
   and decline, unknown write outcomes and no retry, peer consent and private-field
   scrubbing, allow-list refusal before fetch, budgets, bounded history;
-- providers: router URL normalisation, header-only key placement, streamed
-  deltas and fragmented tool calls, redacted router errors, aborts, missing model;
+- providers/BYOK: router URL normalisation, header-only key placement, streamed
+  deltas and fragmented tool calls, redacted router errors, aborts, missing model,
+  and a full runtime run through a stubbed router that executes a site action
+  without the key appearing in any trace, event, tool result or answer;
 - site: no remote assets, every referenced file exists, manifest artifacts and
   peer policy, screenshots present.
 
