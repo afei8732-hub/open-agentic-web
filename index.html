@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Benchlight Repair Café — triage, plan, book</title>
+<meta name="description" content="A volunteer repair café that triages a broken household item, decides whether it is safe to open at the bench, plans parts and minutes, books a slot and asks a partner parts co-op — as a portable agent network that runs in your browser." />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30" role="img" aria-label="">
+        <rect x="2" y="18" width="28" height="5" rx="1.5" fill="currentColor"/>
+        <path d="M7 18V9h4v9M15 18V6h4v12M23 18v-7h3v7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <circle cx="9" cy="26" r="1.6" fill="currentColor"/><circle cx="23" cy="26" r="1.6" fill="currentColor"/>
+      </svg>
+    </span>
+    <div>
+      <p class="brand-name">Benchlight Repair Café</p>
+      <p class="brand-sub">Estuary Makerspace · volunteer-run</p>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#triage">Triage</a>
+    <a href="#schedule">Bench schedule</a>
+    <a href="#tickets">My tickets</a>
+    <a href="#assistant">Assistant</a>
+    <a href="#spec">Open spec</a>
+  </nav>
+  <p class="conformance" id="conformance-pill" title="Artifacts and checks">
+    <span class="dot" aria-hidden="true"></span><span id="conformance-text">checking manifest…</span>
+  </p>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div>
+      <h1>Fix it at the bench, not in a skip.</h1>
+      <p class="lede">
+        Tell us what stopped working. We match it to one of our published guides,
+        decide whether it is safe to open at a volunteer bench, work out the minutes,
+        tools and parts, and book you into a real slot. Items we must not touch are
+        referred out — never booked.
+      </p>
+      <p class="hero-meta">
+        <span id="venue-line">Second and fourth Saturday, 10:00–14:00</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Free · one item per household</span>
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#triage">Start a triage</a>
+        <a class="button ghost" href="#assistant">Ask the assistant</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="How the site is callable">
+      <h2>Callable by other sites</h2>
+      <p>
+        This is an agentic website: a public <code>agent-manifest.json</code>, a
+        resolved data-only network, a browser runtime and this page. Another
+        agentic site can load the network after you approve the origin.
+      </p>
+      <ul class="plain-list">
+        <li><a href="./agent-manifest.json">agent-manifest.json</a></li>
+        <li><a href="./networks/benchlight.network.json">resolved network</a></li>
+        <li><a href="./runtime/agentic-runtime.js">browser runtime</a></li>
+        <li><a href="./peer/agent-manifest.json">partner co-op manifest</a></li>
+      </ul>
+    </aside>
+  </section>
+
+  <div class="layout">
+    <div class="primary-col">
+      <section id="triage" class="card" aria-labelledby="triage-title">
+        <div class="card-head">
+          <h2 id="triage-title">1. What broke?</h2>
+          <p class="hint">Plain words are fine. Include a model number if you have one.</p>
+        </div>
+        <form id="triage-form" autocomplete="off">
+          <label class="field">
+            <span>Describe the item and the fault</span>
+            <textarea id="fault-text" name="fault" rows="3" required minlength="3"
+              placeholder="My kettle K-1200 stays cold. The switch clicks but nothing happens."></textarea>
+          </label>
+          <div class="samples" id="samples" aria-label="Example faults"></div>
+          <div class="row">
+            <label class="field small">
+              <span>Your first name (kept in this browser)</span>
+              <input id="visitor-name" name="name" maxlength="40" placeholder="Sam" />
+            </label>
+            <label class="field small">
+              <span>Skill level</span>
+              <select id="skill-level" name="skill">
+                <option value="first_time">First time with a screwdriver</option>
+                <option value="confident" selected>Confident with small repairs</option>
+                <option value="experienced">Experienced fixer</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="button primary" type="submit">Triage this item</button>
+            <button class="button ghost" type="button" id="ask-assistant-btn">Send to the assistant</button>
+            <span class="inline-status" id="triage-status" role="status"></span>
+          </div>
+        </form>
+
+        <div id="triage-result" class="result" aria-live="polite" hidden></div>
+      </section>
+
+      <section id="schedule" class="card" aria-labelledby="schedule-title">
+        <div class="card-head">
+          <h2 id="schedule-title">2. Bench schedule</h2>
+          <p class="hint" id="schedule-hint">Two sessions a month. Slots close when full.</p>
+        </div>
+        <div id="slot-list" class="slot-list"></div>
+      </section>
+
+      <section id="tickets" class="card" aria-labelledby="tickets-title">
+        <div class="card-head">
+          <h2 id="tickets-title">3. Your tickets</h2>
+          <p class="hint">Tickets live only in this tab. Nothing is sent to a server.</p>
+        </div>
+        <div id="ticket-list" class="ticket-list"></div>
+        <div id="ticket-panel" class="ticket-panel" hidden></div>
+      </section>
+    </div>
+
+    <div class="secondary-col">
+      <section id="assistant" class="card assistant" aria-labelledby="assistant-title">
+        <div class="card-head">
+          <h2 id="assistant-title">Bench assistant</h2>
+          <p class="hint" id="assistant-mode">Guided planner · no key needed</p>
+        </div>
+        <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Conversation"></div>
+        <div class="trace" id="trace" aria-label="Tool calls" hidden></div>
+        <form id="chat-form" class="chat-form" autocomplete="off">
+          <label class="sr-only" for="chat-input">Message the bench assistant</label>
+          <textarea id="chat-input" rows="2" placeholder="Is the blender gasket in stock? If not, ask the Parts Co-op for a donor."></textarea>
+          <div class="chat-actions">
+            <button class="button primary" type="submit" id="chat-send">Send</button>
+            <button class="button ghost" type="button" id="chat-stop" hidden>Stop</button>
+          </div>
+        </form>
+        <div class="samples samples-compact" id="chat-samples" aria-label="Example questions"></div>
+      </section>
+
+      <section id="settings" class="card" aria-labelledby="settings-title">
+        <div class="card-head">
+          <h2 id="settings-title">Your settings</h2>
+          <p class="hint">Optional. The site works fully without a key.</p>
+        </div>
+        <form id="settings-form" autocomplete="off">
+          <label class="field small">
+            <span>Display name (private)</span>
+            <input id="set-name" maxlength="40" placeholder="Sam" />
+          </label>
+          <label class="field small">
+            <span>Region sent to a partner co-op</span>
+            <input id="set-region" maxlength="60" value="Estuary County" />
+          </label>
+          <label class="field small">
+            <span>Router base URL (OpenAI-compatible)</span>
+            <input id="set-router" type="url" value="https://api.openai.com/v1" spellcheck="false" />
+          </label>
+          <label class="field small">
+            <span>Model</span>
+            <input id="set-model" value="gpt-4.1-mini" spellcheck="false" />
+          </label>
+          <label class="field small">
+            <span>API key (Bring Your Own Key)</span>
+            <span class="key-row">
+              <input id="set-key" type="password" spellcheck="false" placeholder="sk-… (optional)" />
+              <button class="button tiny" type="button" id="toggle-key" aria-pressed="false">Show</button>
+            </span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="keep-key" />
+            <span>Keep the key for this tab only (sessionStorage). Otherwise it stays in memory until reload.</span>
+          </label>
+          <div class="form-actions">
+            <button class="button primary" type="submit">Save settings</button>
+            <button class="button ghost" type="button" id="clear-key">Remove key</button>
+            <span class="inline-status" id="settings-status" role="status"></span>
+          </div>
+        </form>
+        <p class="fineprint">
+          The key is attached only to model requests sent to the router above. It is never
+          written to the manifest, a prompt, a tool argument, a ticket or a peer request.
+        </p>
+      </section>
+
+      <section id="spec" class="card" aria-labelledby="spec-title">
+        <div class="card-head">
+          <h2 id="spec-title">Open spec checks</h2>
+          <p class="hint">Validated in this browser before any model call.</p>
+        </div>
+        <ul class="checks" id="spec-checks"></ul>
+        <details class="spec-details">
+          <summary>Network graph and budgets</summary>
+          <div id="graph-view" class="graph-view">Loading…</div>
+        </details>
+        <details class="spec-details">
+          <summary>Peer and privacy policy</summary>
+          <div id="policy-view" class="policy-view"></div>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>
+    Benchlight is a fictional volunteer repair café used to demonstrate the
+    Open Agentic Web profile. Guides, stock and slots are sample data; nothing here
+    is advice for mains electrical work. If in doubt, refer it out.
+  </p>
+  <p class="footer-links">
+    <a href="./agent-manifest.json">manifest</a>
+    <a href="./networks/benchlight.network.json">network</a>
+    <a href="./README.md">README</a>
+  </p>
+</footer>
+
+<dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+  <form method="dialog" class="dialog-body">
+    <h2 id="confirm-title">Confirm this change</h2>
+    <p id="confirm-text"></p>
+    <dl id="confirm-facts" class="facts"></dl>
+    <div class="dialog-actions">
+      <button class="button ghost" value="deny" type="submit">Cancel</button>
+      <button class="button primary" value="allow" type="submit" id="confirm-allow">Allow once</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="consent-dialog" class="dialog" aria-labelledby="consent-title">
+  <form method="dialog" class="dialog-body">
+    <h2 id="consent-title">Contact another agent site?</h2>
+    <p id="consent-text"></p>
+    <dl id="consent-facts" class="facts"></dl>
+    <label class="check">
+      <input type="checkbox" id="consent-remember" checked />
+      <span>Remember this origin for this session</span>
+    </label>
+    <div class="dialog-actions">
+      <button class="button ghost" value="deny" type="submit">Do not contact</button>
+      <button class="button primary" value="allow" type="submit">Allow once</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

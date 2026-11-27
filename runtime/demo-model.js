@@ -128,7 +128,7 @@ function pipeline(text, tools, done, results, context = {}) {
     const shelf = results.get("website_check_parts");
     const wanted = shelf?.out_of_stock?.length ? shelf.out_of_stock : donorSkus;
     if (shelf) {
-      const modelToken = (text.match(/\b[A-Z]{1,2}-?\d{2,4}\b/) || [])[0] || "";
+      const modelToken = (text.match(/\b[A-Z]{1,2}-?\d{1,4}\b/) || [])[0] || "";
       add("website_prepare_part_request", { skus: wanted, appliance_model: modelToken });
     }
     const request = results.get("website_prepare_part_request");
@@ -137,6 +137,13 @@ function pipeline(text, tools, done, results, context = {}) {
       steps.push({ name: peerTool.name, args: request.payload });
     }
     return steps;
+  }
+
+  // The front desk cannot reach the partner link itself; it delegates the
+  // shelf work. Hand a pure parts/donor question to the shelf agent instead of
+  // trying to answer it at the front desk.
+  if (donorAsk && donorSkus.length > 0 && hasTool(tools, "shelf_keeper") && !done.has("shelf_keeper")) {
+    return [{ name: "shelf_keeper", args: { request: text } }];
   }
 
   if (hasTool(tools, "website_get_site_state") && (wantsTickets || wantsBooking) && !faultLike) {
@@ -164,7 +171,7 @@ function pipeline(text, tools, done, results, context = {}) {
         add("website_check_parts", { skus: plan.parts.map((p) => p.sku) });
         const shelf = results.get("website_check_parts");
         if (wantsPeer && shelf && shelf.out_of_stock?.length) {
-          const modelToken = (text.match(/\b[A-Z]{1,2}-?\d{2,4}\b/) || [])[0] || "";
+          const modelToken = (text.match(/\b[A-Z]{1,2}-?\d{1,4}\b/) || [])[0] || "";
           add("website_prepare_part_request", {
             skus: shelf.out_of_stock,
             appliance_model: modelToken,
@@ -174,7 +181,7 @@ function pipeline(text, tools, done, results, context = {}) {
           if (request?.payload && peerTool) {
             steps.push({ name: peerTool.name, args: request.payload });
           } else if (hasTool(tools, "shelf_keeper") && !done.has("shelf_keeper")) {
-            const modelToken = (text.match(/\b[A-Z]{1,2}-?\d{2,4}\b/) || [])[0] || "";
+            const modelToken = (text.match(/\b[A-Z]{1,2}-?\d{1,4}\b/) || [])[0] || "";
             steps.push({
               name: "shelf_keeper",
               args: { request: `Donor lookup for ${shelf.out_of_stock.join(", ")}${modelToken ? ` on a ${modelToken}` : ""}.` },
@@ -255,13 +262,9 @@ function compose(messages, tools, results, context) {
 
   const delegated = results.get("shelf_keeper");
   if (delegated?.text) {
-    const lines = [
-      "The shelf desk asked the partner co-op, and the partner network ran here in your browser.",
-      "",
-      String(delegated.text).trim(),
-      "",
-      "Only allow-listed fields crossed the origin. Your name, contact details and notes stayed in this tab, and the partner site never saw your model key.",
-    ];
+    // The shelf agent already explains the peer call, the fields it sent and
+    // the privacy boundary; relay it without repeating the same paragraphs.
+    const lines = [String(delegated.text).trim()];
     if (ticket?.ticket) {
       lines.push(
         "",
