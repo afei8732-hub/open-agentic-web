@@ -352,26 +352,30 @@ function persistProfile() {
 function renderSchedule() {
   const host = clear($("slot-list"));
   const open = state.bookings.filter((b) => b.status === "booked");
+  const referredOut = selectedGuide?.safety === "stop";
   for (const slot of data.slots) {
     const taken = open.filter((b) => b.slot_id === slot.id).length;
     const places = slot.capacity - taken;
     const full = places <= 0;
-    host.append(h("div", { class: "slot" + (full ? " full" : ""), dataset: { slot: slot.id } },
+    const blocked = full || referredOut;
+    host.append(h("div", { class: "slot" + (blocked ? " full" : ""), dataset: { slot: slot.id } },
       h("span", { class: "day", text: slot.day }),
       h("span", { class: "time", text: slot.time }),
-      h("span", { class: "places", text: full ? "full" : `${places} of ${slot.capacity} places` }),
+      h("span", { class: "places", text: referredOut ? "not bookable" : full ? "full" : `${places} of ${slot.capacity} places` }),
       h("button", {
-        class: "button tiny " + (full ? "ghost" : "primary"),
+        class: "button tiny " + (blocked ? "ghost" : "primary"),
         type: "button",
-        text: full ? "Full" : selectedGuide ? "Book this slot" : "Describe an item first",
-        disabled: full,
+        text: referredOut ? "Refer out — no booking" : full ? "Full" : selectedGuide ? "Book this slot" : "Describe an item first",
+        disabled: blocked,
         on: { click: () => bookSlot(slot.id) },
       }),
     ));
   }
-  $("schedule-hint").textContent = selectedGuide
-    ? `Booking: ${selectedGuide.title} · ${selectedPlan?.minutes ?? "?"} minutes at this skill level.`
-    : "Two sessions a month. Slots close when full.";
+  $("schedule-hint").textContent = referredOut
+    ? `This item is stop-class. Refer it out; the bench cannot book it.`
+    : selectedGuide
+      ? `Booking: ${selectedGuide.title} · ${selectedPlan?.minutes ?? "?"} minutes at this skill level.`
+      : "Two sessions a month. Slots close when full.";
 }
 
 function bookSlot(slotId) {
