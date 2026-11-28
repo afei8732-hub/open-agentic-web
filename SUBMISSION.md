@@ -1,7 +1,8 @@
 # Devpost submission — Benchlight Repair Café
 
-> Fill the two placeholders marked **[HUMAN]** before pasting into Devpost.
-> Everything else is ready to copy.
+> Ready to paste. The only **[HUMAN]** item left is a voice re-record of the
+> demo (the current YouTube cut uses a TTS voice — see below) and the Devpost
+> form itself.
 
 ## Title
 
@@ -15,11 +16,16 @@ visitor.
 
 ## Public URL
 
-**[HUMAN]** `https://<your-user>.github.io/<your-repo>/`
+<https://afei8732-hub.github.io/open-agentic-web/>
 
-Repository: **[HUMAN]** `https://github.com/<your-user>/<your-repo>`
+Repository: <https://github.com/afei8732-hub/open-agentic-web>
 
-Demo video (YouTube, public, under 2 minutes): **[HUMAN]** `https://youtu.be/...`
+Demo video (YouTube, public, 1:20): <https://youtu.be/F8yvkQrqp94>
+
+> **Compliance note (2026-11-28 audit):** the published cut is narrated by
+> `en-US-AvaNeural` (edge-tts), not the entrant's own voice. If the rules
+> require the entrant's voice, re-record `VIDEO_SCRIPT.md` over the silent
+> footage and replace the YouTube video before submitting.
 
 ## Inspiration
 
@@ -162,9 +168,9 @@ Profile 0.3` · `MCP concepts` · `CORS` · `GitHub Pages` · `headless Chromium
 - [x] Static, GitHub Pages-ready, no paid services
 - [x] Tests and reproducible screenshots
 - [x] Text description (this file + README)
-- [ ] **[HUMAN]** Deploy to a public URL and paste it above
-- [ ] **[HUMAN]** Record the narration over `demo.mp4` using `VIDEO_SCRIPT.md`
-      (under 2 minutes, entrant's own voice)
-- [ ] **[HUMAN]** Upload the video publicly to YouTube and paste the link
-- [ ] **[HUMAN]** Join the hackathon on Devpost and submit before
+- [x] Deployed to a public URL (GitHub Pages) and pasted above
+- [x] Video uploaded publicly to YouTube and pasted above
+- [ ] **[HUMAN]** If required, re-record the narration in the entrant's own voice
+      (`VIDEO_SCRIPT.md`, under 2 minutes) and replace the YouTube video
+- [ ] **[HUMAN]** Devpost: finish the project form (reCAPTCHA) and submit before
       2027-01-11 16:00 UTC

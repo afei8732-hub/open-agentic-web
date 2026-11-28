@@ -48,8 +48,14 @@ require handing a visitor record to another site.
 | ![Mobile](screenshots/10-mobile.png) | The same site on a 390 px viewport. |
 
 The screenshots are real headless-Chromium renders produced by
-`node tools/screenshots` (`tools/capture.mjs`). `demo.mp4` is a silent
-screen recording for the human narrator; `VIDEO_SCRIPT.md` is the timed script.
+`node tools/screenshots` (`tools/capture.mjs`). `demo.mp4` is the silent
+screen recording to narrate over; `demo/demo.mp4` is the 1:20 cut published
+to YouTube (TTS voice) with captions in `demo/subtitles.srt`, and
+`VIDEO_SCRIPT.md` is the timed script for a human re-record.
+
+**Live:** <https://afei8732-hub.github.io/open-agentic-web/> ·
+**Video:** <https://youtu.be/F8yvkQrqp94> ·
+**Repo:** <https://github.com/afei8732-hub/open-agentic-web>
 
 ## Run it
 

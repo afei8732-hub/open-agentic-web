@@ -1,0 +1,78 @@
+1
+00:00:00,550 --> 00:00:03,790
+This is Benchlight, a volunteer repair café.
+
+2
+00:00:03,800 --> 00:00:08,225
+It does the triage that usually gets missed
+before an item reaches the bench.
+
+3
+00:00:09,076 --> 00:00:10,591
+Describe the fault.
+
+4
+00:00:10,601 --> 00:00:19,276
+The site matches a published guide, classifies
+the risk, and works out minutes, tools and exact
+parts — with no model key.
+
+5
+00:00:20,146 --> 00:00:22,673
+Pick a slot and it writes a real ticket.
+
+6
+00:00:22,683 --> 00:00:28,933
+The buttons and the assistant call the same site
+actions, so the page and the chat cannot
+disagree.
+
+7
+00:00:29,800 --> 00:00:36,727
+A sparking microwave is stop-class: a referral
+to a qualified technician, and the booking is
+refused.
+
+8
+00:00:36,737 --> 00:00:40,300
+That rule lives in published data, not in a
+prompt.
+
+9
+00:00:41,158 --> 00:00:46,110
+The assistant is that agent network, validated
+before any model call.
+
+10
+00:00:46,120 --> 00:00:51,595
+No key uses a guided planner; your own
+compatible key leaves the graph unchanged.
+
+11
+00:00:52,444 --> 00:00:55,246
+Out-of-stock parts go to a partner agent site.
+
+12
+00:00:55,256 --> 00:00:57,021
+You approve the origin.
+
+13
+00:00:57,031 --> 00:01:03,869
+Only part numbers, model and region cross; your
+name stays here, and the co-op never sees your
+key.
+
+14
+00:01:04,738 --> 00:01:09,540
+Manifest, network, budgets and peer policy are
+checked on the page.
+
+15
+00:01:09,550 --> 00:01:13,900
+Everything is static, open source, and runs on
+ordinary hosting.
+
+16
+00:01:14,752 --> 00:01:19,389
+Less waste, safer volunteers, and a partner
+lookup you can trust.
